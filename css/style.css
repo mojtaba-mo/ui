@@ -1,0 +1,230 @@
+/* =========================================================
+   STYLE.CSS — متغیرهای اصلی، ریست و تنظیمات پایه
+   معماری دیجیتال — الهام از شکوه ایران باستان
+   ========================================================= */
+
+/* ---------- متغیرهای رنگی ---------- */
+:root {
+    /* رنگ‌های اصلی — الهام از سنگ و طلا */
+    --color-ivory:        #F5E8D0;
+    --color-sandstone:    #E8D5B7;
+    --color-sand-deep:    #D4B896;
+    --color-copper:       #B87333;
+    --color-bronze:       #8B5A2B;
+    --color-gold:         #C9A227;
+    --color-gold-light:   #E5C762;
+    --color-gold-deep:    #9A7B1C;
+
+    /* رنگ‌های سنگی و خاکی */
+    --color-stone:        #8B7355;
+    --color-stone-dark:   #5C4A35;
+    --color-earth:        #3E2723;
+    --color-earth-deep:   #2A1810;
+
+    /* رنگ‌های سلطنتی */
+    --color-persian-blue: #1E3A8A;
+    --color-persian-deep: #0F1E3D;
+    --color-navy:         #0A1628;
+    --color-turquoise:    #1B7F7F;
+    --color-turq-deep:    #0F4F4F;
+    --color-emerald:      #0F5132;
+    --color-crimson:      #8B1A1A;
+    --color-crimson-deep: #5C0F0F;
+    --color-royal:        #6A1B9A;
+    --color-terracotta:   #A0522D;
+
+    /* رنگ‌های خنثی */
+    --color-ink:          #1A1208;
+    --color-ink-soft:     #2C2014;
+    --color-ash:          #6B5D4A;
+    --color-mist:         #A89880;
+    --color-cloud:        #E8DCC8;
+    --color-paper:        #FAF3E3;
+
+    /* متغیرهای معنایی */
+    --color-bg:           var(--color-ivory);
+    --color-bg-alt:       var(--color-paper);
+    --color-bg-dark:      var(--color-earth-deep);
+    --color-bg-deep:      var(--color-navy);
+    --color-text:         var(--color-ink);
+    --color-text-soft:    var(--color-ink-soft);
+    --color-text-muted:   var(--color-ash);
+    --color-border:       var(--color-sand-deep);
+    --color-border-soft:  var(--color-sandstone);
+    --color-accent:       var(--color-gold);
+    --color-accent-2:     var(--color-copper);
+    --color-primary:      var(--color-persian-blue);
+    --color-primary-deep: var(--color-persian-deep);
+
+    /* تایپوگرافی */
+    --font-base:          'Vazirmatn', system-ui, -apple-system, sans-serif;
+    --font-display:       'Vazirmatn', serif;
+
+    --fs-xs:   0.75rem;
+    --fs-sm:   0.875rem;
+    --fs-base: 1rem;
+    --fs-md:   1.125rem;
+    --fs-lg:   1.25rem;
+    --fs-xl:   1.5rem;
+    --fs-2xl:  2rem;
+    --fs-3xl:  2.5rem;
+    --fs-4xl:  3.25rem;
+    --fs-5xl:  4.5rem;
+    --fs-hero: 6rem;
+
+    /* فاصله‌ها */
+    --sp-1:  0.25rem;
+    --sp-2:  0.5rem;
+    --sp-3:  0.75rem;
+    --sp-4:  1rem;
+    --sp-5:  1.5rem;
+    --sp-6:  2rem;
+    --sp-7:  3rem;
+    --sp-8:  4rem;
+    --sp-9:  6rem;
+    --sp-10: 8rem;
+
+    /* سایه‌ها */
+    --shadow-sm:  0 2px 8px rgba(26, 18, 8, 0.08);
+    --shadow-md:  0 8px 24px rgba(26, 18, 8, 0.12);
+    --shadow-lg:  0 16px 48px rgba(26, 18, 8, 0.16);
+    --shadow-xl:  0 24px 64px rgba(26, 18, 8, 0.20);
+    --shadow-in:  inset 0 2px 8px rgba(26, 18, 8, 0.08);
+
+    /* گذارها */
+    --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-fast:    0.2s;
+    --dur-base:    0.35s;
+    --dur-slow:    0.6s;
+
+    /* عرض‌ها */
+    --container:   1280px;
+    --radius-sm:   2px;
+    --radius-md:   4px;
+    --radius-lg:   8px;
+}
+
+/* ---------- ریست پایه ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-base);
+    font-size: var(--fs-base);
+    line-height: 1.75;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    background-image:
+        linear-gradient(to bottom, var(--color-ivory) 0%, var(--color-ivory) 100%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    direction: rtl;
+}
+
+/* بافت پس‌زمینه ظریف — الهام از سنگ */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(201, 162, 39, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(30, 58, 138, 0.03) 0%, transparent 40%);
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+img, svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--dur-base) var(--ease-out);
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+input, textarea, select, button {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+/* انتخاب متن */
+::selection {
+    background-color: var(--color-gold);
+    color: var(--color-earth-deep);
+}
+
+/* اسکرول‌بار */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-sandstone);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-bronze);
+    border: 2px solid var(--color-sandstone);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold-deep);
+}
+
+/* دسترسی‌پذیری */
+:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* کانتینر سفارشی */
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+}

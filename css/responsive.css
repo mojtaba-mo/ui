@@ -1,0 +1,695 @@
+/* =========================================================
+   RESPONSIVE.CSS — واکنش‌گرایی برای تمام اندازه‌های صفحه
+   ========================================================= */
+
+/* ---------- تبلت بزرگ (≤ 1200px) ---------- */
+@media (max-width: 1200px) {
+    :root {
+        --fs-hero: 5rem;
+        --fs-5xl: 3.75rem;
+        --fs-4xl: 2.75rem;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .portfolio-masonry {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pricing-grid {
+        gap: 1.5rem;
+    }
+
+    .pricing-card.pc-featured {
+        transform: scale(1.02);
+    }
+
+    .sd-number {
+        font-size: 7rem;
+    }
+
+    .sdv-frame {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+/* ---------- تبلت (≤ 992px) ---------- */
+@media (max-width: 992px) {
+    :root {
+        --fs-hero: 4rem;
+        --fs-5xl: 3rem;
+        --fs-4xl: 2.25rem;
+        --fs-3xl: 1.875rem;
+    }
+
+    .top-bar-info {
+        display: none;
+    }
+
+    .top-bar-inner {
+        justify-content: center;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .main-nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 85%;
+        max-width: 360px;
+        height: 100vh;
+        background-color: var(--color-earth-deep);
+        padding: 6rem 2rem 2rem;
+        transition: right var(--dur-base) var(--ease-out);
+        box-shadow: var(--shadow-xl);
+        z-index: 200;
+        overflow-y: auto;
+    }
+
+    .main-nav.is-open {
+        right: 0;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 1rem 1.5rem;
+        color: var(--color-ivory);
+        border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+        font-size: var(--fs-base);
+    }
+
+    .nav-link::before {
+        display: none;
+    }
+
+    .nav-item.active .nav-link {
+        background-color: rgba(201, 162, 39, 0.1);
+        color: var(--color-gold);
+    }
+
+    .header-cta {
+        display: none;
+    }
+
+    .about-grid,
+    .about-detail-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .about-image {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .section-header-split {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .section-header-split .shs-right .section-subtitle {
+        text-align: center;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .process-grid::before {
+        display: none;
+    }
+
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sd-item {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .sd-number {
+        font-size: 5rem;
+        text-align: center;
+    }
+
+    .sd-item.sd-reverse .sd-visual {
+        order: 0;
+    }
+
+    .sd-visual {
+        order: -1;
+    }
+
+    .sdv-frame {
+        margin: 0 auto;
+    }
+
+    .sd-features {
+        grid-template-columns: 1fr;
+    }
+
+    .exp-item {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .exp-period {
+        flex-direction: row;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .ep-sep {
+        margin: 0;
+    }
+
+    .timeline {
+        padding-right: 2rem;
+    }
+
+    .tl-line {
+        right: 0;
+        transform: none;
+    }
+
+    .tl-line::before,
+    .tl-line::after {
+        right: -6px;
+        transform: none;
+    }
+
+    .tl-item {
+        width: 100%;
+        padding: 1rem 2rem 1rem 0;
+        margin-right: 0 !important;
+        text-align: right !important;
+    }
+
+    .tl-item .tl-dot {
+        right: -10px !important;
+        left: auto !important;
+    }
+
+    .portfolio-masonry {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pm-item.pm-large,
+    .pm-item.pm-wide {
+        grid-column: span 2;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gg-item.gg-wide {
+        grid-column: span 2;
+    }
+
+    .hero-stats {
+        gap: 1.5rem;
+    }
+
+    .hs-number {
+        font-size: var(--fs-2xl);
+    }
+
+    .mfp-label {
+        right: auto;
+        left: 50%;
+        top: auto;
+        bottom: 2rem;
+        transform: translateX(-50%);
+    }
+}
+
+/* ---------- موبایل بزرگ (≤ 768px) ---------- */
+@media (max-width: 768px) {
+    :root {
+        --fs-hero: 3rem;
+        --fs-5xl: 2.5rem;
+        --fs-4xl: 2rem;
+        --fs-3xl: 1.625rem;
+        --fs-2xl: 1.375rem;
+    }
+
+    .section {
+        padding: var(--sp-7) 0;
+    }
+
+    .section-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .hero {
+        padding: var(--sp-7) 0;
+        min-height: auto;
+    }
+
+    .hero-frame {
+        padding: 3rem 1.5rem;
+    }
+
+    .hero-frame::before {
+        inset: 6px;
+    }
+
+    .frame-crest {
+        font-size: 0.65rem;
+        padding: 0.4rem 1rem;
+    }
+
+    .crest-line {
+        width: 15px;
+    }
+
+    .hero-title {
+        font-size: var(--fs-hero);
+    }
+
+    .hero-subtitle {
+        font-size: var(--fs-base);
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .hero-stats {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .hs-sep {
+        display: none;
+    }
+
+    .hero-scroll {
+        display: none;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-frame {
+        padding: 2rem 1rem;
+    }
+
+    .stat-item {
+        padding: 1rem 0.5rem;
+    }
+
+    .stat-item::after {
+        display: none;
+    }
+
+    .si-number {
+        font-size: var(--fs-3xl);
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 240px;
+    }
+
+    .portfolio-item.pi-large,
+    .portfolio-item.pi-wide {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .portfolio-masonry {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 220px;
+    }
+
+    .pm-item.pm-large,
+    .pm-item.pm-wide {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 200px;
+    }
+
+    .gg-item.gg-tall,
+    .gg-item.gg-wide {
+        grid-row: span 1;
+        grid-column: span 1;
+    }
+
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-card.pc-featured {
+        transform: none;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-frame {
+        padding: 3rem 1.5rem;
+    }
+
+    .cta-title {
+        font-size: var(--fs-3xl);
+    }
+
+    .cf-ornament {
+        width: 30px;
+        height: 30px;
+    }
+
+    .cf-o1, .cf-o2 { top: 10px; }
+    .cf-o3, .cf-o4 { bottom: 10px; }
+    .cf-o1, .cf-o3 { right: 10px; }
+    .cf-o2, .cf-o4 { left: 10px; }
+
+    .footer-top {
+        padding: var(--sp-6) 0 var(--sp-5);
+    }
+
+    .fb-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .ci-frame, .cf-frame {
+        padding: 2rem 1.5rem;
+    }
+
+    .ph-frame {
+        padding: 2rem 1rem;
+    }
+
+    .ph-title {
+        font-size: var(--fs-3xl);
+    }
+
+    .page-header {
+        padding: var(--sp-6) 0 var(--sp-5);
+    }
+
+    .testimonial-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .tc-quote {
+        font-size: 4rem;
+    }
+
+    .tc-text {
+        font-size: var(--fs-base);
+    }
+
+    .lb-close, .lb-prev, .lb-next {
+        width: 44px;
+        height: 44px;
+    }
+
+    .lb-close { top: 1rem; left: 1rem; }
+    .lb-prev { right: 1rem; }
+    .lb-next { left: 1rem; }
+
+    .filter-btn, .pf-btn, .gf-btn {
+        padding: 0.5rem 1rem;
+        font-size: var(--fs-xs);
+    }
+
+    .ai-badge {
+        width: 90px;
+        height: 90px;
+        bottom: -1rem;
+        left: -1rem;
+    }
+
+    .aib-year {
+        font-size: 2rem;
+    }
+
+    .mfp-label strong {
+        font-size: var(--fs-sm);
+    }
+
+    .mfp-label span {
+        font-size: 0.65rem;
+    }
+}
+
+/* ---------- موبایل کوچک (≤ 480px) ---------- */
+@media (max-width: 480px) {
+    :root {
+        --fs-hero: 2.5rem;
+        --fs-5xl: 2rem;
+        --fs-4xl: 1.75rem;
+        --fs-3xl: 1.5rem;
+    }
+
+    .container {
+        padding-inline: 1rem;
+    }
+
+    .hero-frame {
+        padding: 2.5rem 1rem;
+    }
+
+    .hero-title {
+        font-size: var(--fs-hero);
+    }
+
+    .frame-crest {
+        font-size: 0.6rem;
+        padding: 0.35rem 0.75rem;
+    }
+
+    .crest-text {
+        display: none;
+    }
+
+    .frame-corner {
+        width: 24px;
+        height: 24px;
+    }
+
+    .brand-mark {
+        width: 42px;
+        height: 42px;
+    }
+
+    .brand-glyph {
+        font-size: 1.5rem;
+    }
+
+    .brand-name {
+        font-size: var(--fs-base);
+    }
+
+    .brand-title {
+        font-size: 0.6rem;
+    }
+
+    .section-title::after {
+        width: 40px;
+    }
+
+    .service-card,
+    .skill-group,
+    .pricing-card {
+        padding: 2rem 1.25rem;
+    }
+
+    .sc-number {
+        font-size: var(--fs-3xl);
+        top: 1rem;
+        left: 1rem;
+    }
+
+    .sd-item {
+        padding: 2rem 1.25rem;
+    }
+
+    .sd-number {
+        font-size: 3.5rem;
+    }
+
+    .exp-item {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .tl-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .testimonial-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .tc-quote {
+        font-size: 3rem;
+    }
+
+    .fi-question {
+        padding: 1.25rem 1rem;
+        font-size: var(--fs-sm);
+    }
+
+    .fi-answer p {
+        padding: 0 1rem 1.25rem;
+    }
+
+    .fiq-icon {
+        width: 28px;
+        height: 28px;
+        font-size: var(--fs-base);
+    }
+
+    .btn {
+        padding: 0.75rem 1.5rem;
+        font-size: var(--fs-xs);
+    }
+
+    .btn-lg {
+        padding: 0.9rem 1.75rem;
+        font-size: var(--fs-sm);
+    }
+
+    .portfolio-filter, .gallery-filter {
+        gap: 0.35rem;
+    }
+
+    .pf-btn, .gf-btn {
+        padding: 0.5rem 0.85rem;
+        font-size: 0.7rem;
+    }
+
+    .main-nav {
+        width: 90%;
+        padding: 5rem 1.5rem 2rem;
+    }
+}
+
+/* ---------- صفحات خیلی کوچک (≤ 360px) ---------- */
+@media (max-width: 360px) {
+    :root {
+        --fs-hero: 2.25rem;
+    }
+
+    .hero-title .ht-accent::before {
+        display: none;
+    }
+
+    .hs-item {
+        width: 100%;
+    }
+
+    .hero-stats {
+        align-items: stretch;
+    }
+}
+
+/* ---------- حالت افقی موبایل ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        min-height: auto;
+        padding: var(--sp-6) 0;
+    }
+
+    .hero-frame {
+        padding: 2rem 1.5rem;
+    }
+
+    .hero-scroll {
+        display: none;
+    }
+}
+
+/* ---------- حالت چاپ ---------- */
+@media print {
+    .top-bar,
+    .site-header,
+    .nav-toggle,
+    .hero-bg,
+    .hero-scroll,
+    .site-footer,
+    .section-contact-cta {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .section {
+        page-break-inside: avoid;
+    }
+}
+
+/* ---------- حالت تاریک سیستم (اختیاری) ---------- */
+@media (prefers-color-scheme: dark) {
+    /* در صورت نیاز می‌توان تم تاریک را اینجا پیاده کرد */
+}
+
+/* ---------- کنتراست بالا ---------- */
+@media (prefers-contrast: high) {
+    :root {
+        --color-border: var(--color-text);
+        --color-text-soft: var(--color-text);
+    }
+
+    .btn-primary {
+        border-width: 3px;
+    }
+
+    .form-control {
+        border-width: 3px;
+    }
+}
